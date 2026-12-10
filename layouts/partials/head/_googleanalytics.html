@@ -157,6 +157,15 @@
         file_name: link.getAttribute('href'),
         link_location: location_
       });
+
+      // sendBeacon so the event still leaves if the browser navigates to the .dmg.
+      // PostHog is only on production builds (head/_posthog.html).
+      if (window.posthog && typeof window.posthog.capture === 'function') {
+        window.posthog.capture('download_slideshower', {
+          file_name: link.getAttribute('href'),
+          link_location: location_
+        }, { transport: 'sendBeacon' });
+      }
     }
   });
 </script>

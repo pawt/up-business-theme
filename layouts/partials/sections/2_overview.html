@@ -56,6 +56,8 @@
       var params = { video_title: 'slideshower_demo', video_location: 'the_problem_section' };
       if (typeof window.gtag === 'function') { window.gtag('event', name, params); }
       else { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params)); }
+      // PostHog is only on production builds (head/_posthog.html).
+      if (window.posthog && typeof window.posthog.capture === 'function') { window.posthog.capture(name, params); }
     }
 
     function start() {
